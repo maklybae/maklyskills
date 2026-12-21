@@ -1,0 +1,89 @@
+{
+  "skills": [
+    {
+      "name": "anti-slop-code",
+      "version": "7704bdc7ed160731",
+      "files": [
+        "SKILL.md",
+        "references/patterns.md",
+        "scripts/scan_slop.py"
+      ]
+    },
+    {
+      "name": "anti-slop-tests",
+      "version": "0c4d09e06212dd79",
+      "files": [
+        "SKILL.md",
+        "references/patterns.md",
+        "scripts/scan_tests.py"
+      ]
+    },
+    {
+      "name": "flow",
+      "version": "bd37378f25029d94",
+      "files": [
+        "SKILL.md",
+        "references/ledger.md"
+      ]
+    },
+    {
+      "name": "flow-cleanup",
+      "version": "ee8354a1be0a7880",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "flow-explore",
+      "version": "ddcbfa972369b8b5",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "flow-implement",
+      "version": "0acd257c52832059",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "flow-plan",
+      "version": "eb678b261ddad690",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "flow-resolve",
+      "version": "e609e014de530b17",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "flow-review",
+      "version": "601dfb9fba469f92",
+      "files": [
+        "SKILL.md",
+        "references/lenses.md",
+        "references/reviewer-prompt.md"
+      ]
+    },
+    {
+      "name": "flow-setup",
+      "version": "b927c830bd6b2961",
+      "files": [
+        "SKILL.md",
+        "references/profile.md"
+      ]
+    },
+    {
+      "name": "flow-test",
+      "version": "524c4a6a898a0695",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}
