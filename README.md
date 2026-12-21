@@ -1,7 +1,6 @@
 # maklyskills
 
-Personal skill bundle for Claude Code, Codex, ChatGPT Work, and Antigravity,
-installable as a plugin.
+Personal skill bundle for Claude Code, Codex, ChatGPT Work, Antigravity, and OpenCode v2.
 
 Two kinds of skill live here:
 
@@ -30,6 +29,21 @@ ln -s ~/maklyskills ~/.gemini/config/plugins/maklyskills
 
 From another machine, point the marketplace at the git remote instead of the
 local path.
+
+### OpenCode v2
+
+To install all skills globally, add the [catalog](https://opencode.ai/docs/skills/#catalogs)
+URL to the `skills` array in `~/.config/opencode/opencode.jsonc`.
+
+```json
+{
+  "skills": ["https://raw.githubusercontent.com/maklybae/maklyskills/main/skills/"]
+}
+```
+
+OpenCode reads `index.json` from that URL and downloads each skill with its
+supporting files. For local development, use `"~/maklyskills/skills"` in place
+of the URL so edits in your checkout are available directly.
 
 ## The pipeline
 
@@ -60,7 +74,7 @@ before the first edit and only ever revised upward.
 `flow` is the umbrella skill: it sizes the run, routes to a stage, owns the task
 ledger, and knows how to resume. `flow-setup` detects a repository's commands once and
 writes them to `.claude/flow-profile.md`. This remains the canonical shared
-profile location for both hosts.
+profile location across hosts.
 
 Stage 5 is a dispatcher over the two focused skills: `anti-slop-code` cleans the
 code, `anti-slop-tests` prunes the suite. Both work standalone — on a package a
@@ -110,3 +124,20 @@ One directory under `skills/`, containing `SKILL.md` with `name` and
 deciding to use the skill, so it carries both what the skill does and the
 situations that should trigger it. Reference material goes in `references/`
 beside it and is read on demand.
+
+### Updating the OpenCode catalog
+
+After adding, changing, or removing a skill, stage any new files and run
+the generator from the repository root.
+
+```bash
+python3 scripts/generate_opencode_catalog.py
+```
+
+Commit `skills/index.json` with the skill changes. The generator reads the
+working copies of Git-tracked `SKILL.md` files and files under each skill's
+`references/`, `scripts/`, and `assets/`. Each skill's version depends on its
+file paths and contents, so editing one skill only invalidates its own cache.
+
+Run `python3 scripts/generate_opencode_catalog.py --check` to check for a stale
+catalog without rewriting it.
